@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Licensing & custom tooling
+    url: https://r1fat.pages.dev
+    about: FrogPipe is proprietary — licensing, custom SEO tools, and audit work go through the author's portfolio.
+  - name: Security reports
+    url: https://github.com/expgg/frogpipe-source/blob/main/SECURITY.md
+    about: Please report vulnerabilities privately as described in the security policy.

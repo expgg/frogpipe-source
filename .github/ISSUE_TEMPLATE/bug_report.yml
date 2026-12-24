@@ -1,0 +1,32 @@
+name: Bug report
+description: Report a FrogPipe crash, bad dataset, or broken report
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you run, and what went wrong? Paste the exact console error if FrogPipe printed one.
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command used
+      placeholder: "python frogpipe.py --url https://example.com --no-sheet"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, Screaming Frog version (free or licensed)
+      placeholder: "Windows 11, Python 3.12, Screaming Frog 20.x licensed"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened instead?

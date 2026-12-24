@@ -1,379 +1,258 @@
 <div align="center">
 
-![FrogPipe Autonomous SEO Engine](assets/frogpipe_banner_v2.png)
+![FrogPipe — Autonomous SEO Spider & Intelligence Pipeline](assets/frogpipe_banner_v2.png)
 
-# 🐸 FrogPipe — Autonomous Screaming Frog SEO Pipeline
-### *The Production Headless Crawler, Zero-Loss Dataset Vault & Executive Google Sheets Engine*
+# FrogPipe
 
-[![Architect](https://img.shields.io/badge/Architect%20%26%20Engineer-Al%20Hossain%20Rifat-00ff88.svg?style=for-the-badge&logo=visual-studio-code)](https://r1fat.pages.dev)
-[![Engine](https://img.shields.io/badge/Screaming%20Frog-Headless%20CLI%20v20+-brightgreen.svg?style=for-the-badge&logo=google-chrome)](https://www.screamingfrog.co.uk)
-[![License](https://img.shields.io/badge/License-Proprietary%20All%20Rights%20Reserved-red.svg?style=for-the-badge)](LICENSE)
-[![Google Sheets](https://img.shields.io/badge/Google%20Sheets-Live%20Streaming%20v4.5-34A853.svg?style=for-the-badge&logo=google-sheets)](templates/code.gs)
-[![Python Version](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-3776AB.svg?style=for-the-badge&logo=python)](requirements.txt)
+### Autonomous Screaming Frog SEO pipeline — headless crawl in, executive report out.
 
----
+**One command turns a raw [Screaming Frog SEO Spider](https://www.screamingfrog.co.uk/seo-spider/) crawl into 11 zero-loss datasets, a styled master Excel workbook, and a live, shareable Google Sheet — with an executive summary, competitor matrix, and batch lead-gen mode built in.**
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![Screaming Frog](https://img.shields.io/badge/Screaming_Frog-Headless_CLI-8DC63F?style=for-the-badge)](https://www.screamingfrog.co.uk/seo-spider/)
+[![Google Sheets](https://img.shields.io/badge/Google_Sheets-Live_Sync-34A853?style=for-the-badge&logo=googlesheets&logoColor=white)](templates/code.gs)
+[![Excel](https://img.shields.io/badge/Excel-Master_Workbook-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)](#what-you-get)
+[![Version](https://img.shields.io/badge/Version-v2.5.0-00C853?style=for-the-badge)](#changelog)
+[![License](https://img.shields.io/badge/License-Proprietary-red?style=for-the-badge)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/expgg/frogpipe-source?style=for-the-badge&logo=github&color=00C853)](https://github.com/expgg/frogpipe-source/stargazers)
+
+[Highlights](#highlights) · [What you get](#what-you-get) · [Quick start](#quick-start) · [Usage](#usage) · [CLI reference](#cli-reference) · [How it works](#how-it-works) · [Datasets](#the-datasets) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting) · [License](#license)
 
 </div>
 
-## 📑 Table of Contents
-1. [⚡ Full Setup & Installation Guide](#-full-setup--installation-guide)
-   - [System Prerequisites](#1-system-prerequisites)
-   - [Step 1: Clone Repository](#2-step-1-clone-repository)
-   - [Step 2: Install Python Dependencies](#3-step-2-install-python-dependencies)
-   - [Step 3: Link Screaming Frog CLI](#4-step-3-link-screaming-frog-cli)
-   - [Step 4: Deploy Google Apps Script Webhook](#5-step-4-deploy-google-apps-script-webhook)
-   - [Step 5: Configure Persistent Settings](#6-step-5-configure-persistent-settings)
-   - [Step 6: Execute Your First Audit](#7-step-6-execute-your-first-audit)
-2. [🏗️ Architectural Pipeline & Mechanics](#️-architectural-pipeline--mechanics)
-   - [Phase 1: Headless Spider Execution & Telemetry](#phase-1-headless-spider-execution--telemetry)
-   - [Phase 2: Dataset Normalizer & Vault Packaging](#phase-2-dataset-normalizer--vault-packaging)
-   - [Phase 3: Offline Master Excel Generation](#phase-3-offline-master-excel-generation)
-   - [Phase 4: Google Sheets Live Streaming Sync](#phase-4-google-sheets-live-streaming-sync)
-3. [📊 The 11 Core SEO Datasets + Competitors Matrix](#-the-11-core-seo-datasets--competitors-matrix)
-4. [🎨 Color Circle Theory Design System](#-color-circle-theory-design-system)
-   - [The 8 Chromatic Color Families](#the-8-chromatic-color-families)
-   - [Dynamic 2D Badge & Triage Flags](#dynamic-2d-badge--triage-flags)
-   - [Competitor Intelligence Benchmark Matrix](#competitor-intelligence-benchmark-matrix)
-5. [💻 Command Line Interface (CLI) Reference](#-command-line-interface-cli-reference)
-6. [📁 Vault Directory Architecture](#-vault-directory-architecture)
-7. [🛡️ Pre-Flight Diagnostics & Disk Space Guard](#️-pre-flight-diagnostics--disk-space-guard)
-8. [🔒 License & Intellectual Property](#-license--intellectual-property)
-
 ---
 
-## ⚡ Full Setup & Installation Guide
+## Highlights
 
-### 1. System Prerequisites
-Before running **FrogPipe**, ensure your workstation meets the following requirements:
-- **Operating System**: Windows 10/11, macOS, or Linux (hardened for Windows PowerShell / Terminal UTF-8).
-- **Python**: Version **3.10** or higher ([python.org](https://www.python.org/downloads/)).
-- **Screaming Frog SEO Spider**: Installed on your system ([screamingfrog.co.uk](https://www.screamingfrog.co.uk/seo-spider/)). Free version supports up to 500 URLs; Licensed version supports unlimited crawls.
-- **Disk Space**: At least **10 GB of free space** on your system drive (`C:\`). Screaming Frog has an internal safety stop that aborts crawls if free space drops below 5.0 GB.
-- **Google Account**: Required for hosting the live executive Google Sheets via Google Apps Script.
+| | |
+|---|---|
+| **Headless by default** | Drives the Screaming Frog CLI directly — no clicking through the desktop UI, with live crawl telemetry (URLs, queue, speed, memory, disk) in a Rich terminal dashboard. |
+| **Zero-loss datasets** | Every crawl is normalized into 11 standard SEO artifacts with 100% column fidelity — no columns pruned, no rows dropped. |
+| **Executive-ready reports** | An Executive Summary cover tab (0–100 health score, grade, triage counts) plus a competitor benchmark matrix, not just raw CSV dumps. |
+| **Live Google Sheets** | Streams every tab to a formatted, color-coded Google Sheet through a Google Apps Script webhook and returns a shareable link. |
+| **Offline master Excel** | The same report as a styled `.xlsx` workbook for clients who want a file, not a link. |
+| **Batch / lead-gen mode** | Audit a whole list of prospect sites sequentially from one text file and get a consolidated results table. |
+| **Re-sync without re-crawling** | `--sync-folder` rebuilds Excel + Sheets deliverables from an existing audit folder. |
+| **Crash-proofing** | Pre-flight disk-space guard, orphaned crawl-cache sweep, trace-log error extraction in plain English, and sanitized Excel output. |
 
----
+## What you get
 
-### 2. Step 1: Clone Repository
-Clone the FrogPipe source code into your desired directory:
+Every audit produces, inside `audited_sites/SEO_<domain>/`:
+
+- **11 CSV datasets** — Issues, H1, H2, Meta Description, Meta Tags, Content, Page Titles, URLs, Images, Search Console Status, Canonicals
+- **`SEO_Audit_Report_<domain>.xlsx`** — multi-tab master workbook (Executive Summary + Competitors Analysis + all 11 datasets), styled with the Color Circle design system
+- **A live Google Sheet** — the same tabs, streamed and formatted, with a public view link for clients
+- **`audit_manifest.json`** — audit metadata and metrics for the run
+
+## Quick start
+
+### Prerequisites
+
+- **Python 3.10+** — [python.org](https://www.python.org/downloads/)
+- **[Screaming Frog SEO Spider](https://www.screamingfrog.co.uk/seo-spider/)** installed (free tier crawls up to 500 URLs; licensed is unlimited)
+- **~10 GB free disk** — Screaming Frog aborts crawls below 5 GB free; FrogPipe checks before it starts
+- A **Google account** if you want live Sheets sync (optional — offline Excel works without it)
+- Windows 10/11, macOS, or Linux (hardened for Windows terminals)
+
+### 1. Clone and install
+
 ```bash
 git clone https://github.com/expgg/frogpipe-source.git
 cd frogpipe-source
-```
-
----
-
-### 3. Step 2: Install Python Dependencies
-FrogPipe utilizes `rich` for cyberpunk terminal visuals, `pandas` and `openpyxl` for high-fidelity Excel generation, and `requests` for Google Apps Script webhook streaming.
-
-Install all required packages:
-```bash
 pip install -r requirements.txt
 ```
-*(Recommended: Use a virtual environment via `python -m venv venv` and activate it before installing).*
 
----
+Dependencies: [Rich](https://github.com/Textualize/rich) (terminal UI), [pandas](https://pandas.pydata.org/) + [openpyxl](https://openpyxl.readthedocs.io/) (Excel engine), [Requests](https://requests.readthedocs.io/) (webhook streaming). A virtual environment (`python -m venv venv`) is recommended.
 
-### 4. Step 3: Link Screaming Frog CLI
-FrogPipe requires direct access to `ScreamingFrogSEOSpiderCli.exe`.
+### 2. Link the Screaming Frog CLI
 
-The engine automatically scans the following standard installation paths:
-1. `X:\APPS\Screaming Frog SEO Spider\ScreamingFrogSEOSpiderCli.exe`
-2. `C:\Program Files\Screaming Frog SEO Spider\ScreamingFrogSEOSpiderCli.exe`
-3. `C:\Program Files (x86)\Screaming Frog SEO Spider\ScreamingFrogSEOSpiderCli.exe`
-4. `D:\APPS\Screaming Frog SEO Spider\ScreamingFrogSEOSpiderCli.exe`
+FrogPipe auto-detects standard install paths, e.g. `C:\Program Files\Screaming Frog SEO Spider\ScreamingFrogSEOSpiderCli.exe`. If yours lives elsewhere, FrogPipe prompts on first run and saves the path to `config.json`, or set it manually — see [Configuration](#configuration).
 
-If your installation is in a custom folder, you can either:
-- Let FrogPipe prompt you on first run and auto-save the path to `config.json`.
-- Or manually set it in `config.json` as shown in [Step 5](#6-step-5-configure-persistent-settings).
+### 3. (Optional) Deploy the Google Sheets engine
 
----
+1. Open [Google Apps Script](https://script.google.com/home) → **New Project**, name it `FrogPipe Sheets Engine`.
+2. Replace the default `Code.gs` with the contents of [`templates/code.gs`](templates/code.gs).
+3. **Deploy → New deployment → Web app**, with **Execute as: Me** and **Who has access: Anyone**.
+4. Copy the Web App URL (ends in `/exec`) into `config.json` as `sheet_webhook_url`.
 
-### 5. Step 4: Deploy Google Apps Script Webhook
-FrogPipe can automatically generate a formatted, color-coded Google Sheet for every crawl and provide you with a live shareable URL for clients.
+Skip this step and run with `--no-sheet` for offline-only reports.
 
-Follow these steps to deploy the backend engine:
+### 4. Run your first audit
 
-1. Open [Google Apps Script Dashboard](https://script.google.com/home).
-2. Click **New Project** (top-left button).
-3. Rename the project to **`FrogPipe Sheets Engine`**.
-4. In the editor, open the default `Code.gs` file and delete any placeholder code.
-5. Open [`templates/code.gs`](templates/code.gs) in this repository, copy its entire contents, and paste them into the Google Apps Script editor.
-6. Click the **Save** icon (💾) or press `Ctrl + S`.
-7. Click the blue **Deploy** button (top-right) and select **New deployment**.
-8. Click the gear icon (⚙️) next to *Select type* and choose **Web app**.
-9. Configure the deployment settings:
-   - **Description**: `FrogPipe Live Sync v4.5`
-   - **Execute as**: **`Me (your_email@gmail.com)`** *(CRITICAL: Must be "Me")*
-   - **Who has access**: **`Anyone`** *(CRITICAL: Allows FrogPipe to stream datasets securely)*
-10. Click **Deploy**.
-11. Grant Google permissions if prompted (Click *Advanced* ➔ *Go to FrogPipe Sheets Engine (unsafe)* ➔ *Allow*).
-12. Copy the generated **Web App URL** (it ends with `/exec`).
+```bash
+python frogpipe.py --url https://example.com
+```
 
----
+Or just `python frogpipe.py` for interactive mode.
 
-### 6. Step 5: Configure Persistent Settings
-Create or open `config.json` in the root folder of the project. Paste your Screaming Frog CLI path and the Google Apps Script Webhook URL:
+## Usage
+
+```bash
+# Single audit with live Google Sheets sync
+python frogpipe.py --url https://example.com
+
+# Competitor benchmark (client vs. rivals, Moz DA/PA/Spam Score matrix)
+python frogpipe.py --url https://example.com -c rival1.com,rival2.com
+
+# Batch / lead-gen mode — one target per line, # comments allowed
+python frogpipe.py --file leads.txt
+
+# Offline only — CSVs + Excel, no Google Sheets
+python frogpipe.py --url https://example.com --no-sheet
+
+# Rebuild deliverables from an existing audit folder, no re-crawl
+python frogpipe.py --sync-folder audited_sites/SEO_example_com
+
+# Custom output folder, crawl limit, spider profile, verbose logs
+python frogpipe.py --url https://example.com --output ./client_reports/example --limit 500
+python frogpipe.py --url https://example.com --config-file configs/ecommerce.seospiderconfig --verbose
+```
+
+A ready-to-edit batch list is in [`leads.example.txt`](leads.example.txt), and spider profile setup is documented in [`configs/README.md`](configs/README.md).
+
+## CLI reference
+
+```text
+usage: frogpipe.py [-h] [-u URL] [-o OUTPUT] [-w WEBHOOK] [--no-sheet]
+                   [-c COMPETITORS] [--config-file CONFIG_FILE]
+                   [--max-sheet-rows MAX_SHEET_ROWS]
+                   [--max-excel-rows MAX_EXCEL_ROWS] [-v] [--keep-temp]
+                   [-f FILE] [-l LIMIT] [--sync-folder SYNC_FOLDER]
+```
+
+| Flag | Description |
+|---|---|
+| `-u, --url` | Target website URL or domain to audit |
+| `-o, --output` | Custom output folder (default: `audited_sites/SEO_<domain>`) |
+| `-w, --webhook` | Google Apps Script webhook URL for live Sheets publishing |
+| `--no-sheet` | Skip Sheets sync; package CSVs + offline Excel only |
+| `-c, --competitors` | Comma-separated competitor domains for the benchmark matrix |
+| `--config-file` | Custom `.seospiderconfig` spider profile |
+| `--max-sheet-rows` | Max rows streamed per Sheets tab (default `1500`; full data stays in Excel) |
+| `--max-excel-rows` | Max rows formatted per Excel tab (default `15000`; `0` = unlimited) |
+| `-v, --verbose` | Show raw Screaming Frog CLI output |
+| `--keep-temp` | Keep the raw crawl dump instead of cleaning up |
+| `-f, --file` | Batch mode: text file of target URLs, one per line |
+| `-l, --limit` | Maximum URLs to crawl (needs a spider config profile in CLI mode) |
+| `--sync-folder` | Rebuild Excel + Sheets from an existing audit folder without crawling |
+
+## How it works
+
+```text
+[TARGET DOMAIN]
+      │
+      ▼
+Phase 1 · Headless Spider Engine
+      Screaming Frog CLI with live telemetry, pre-flight disk guard,
+      orphaned-cache sweep, and plain-English fatal-error extraction
+      │
+      ▼
+Phase 2 · Dataset Normalizer & Vault
+      Raw exports normalized into 11 zero-loss artifacts,
+      packaged in audited_sites/SEO_<domain>/ with an audit manifest
+      │
+      ▼
+Phase 3 · Offline Master Excel
+      Executive Summary + Competitors Matrix + 11 tabs,
+      Color Circle styling, triage badges, sanitized cell values
+      │
+      ▼
+Phase 4 · Google Sheets Live Sync
+      Tabs streamed via Apps Script webhook with sticky headers,
+      chromatic column identities, and a shareable public link
+```
+
+## The datasets
+
+| Tab | Source export | What it tells you |
+|---|---|---|
+| **Executive Summary** | Synthesized | Health score (0–100, grade A+/A/B/C), clean-page ratio, broken links, metadata health, severity triage |
+| **Competitors Analysis** | [Moz API](https://moz.com/products/api) + recon | DA, PA, Spam Score, keywords, backlinks — client vs. up to 5 rivals |
+| **Issues** | `issues_overview_report.csv` | Every error, warning, and opportunity with severity |
+| **H1 / H2** | `h1_all.csv`, `h2_all.csv` | Heading structure, multiples, missing tags, lengths |
+| **Meta Description** | `meta_description_all.csv` | Descriptions, lengths, pixel widths, SERP previews |
+| **Meta Tags** | `directives_all.csv` | Robots directives, noindex/nofollow, canonicals |
+| **Content** | `content_all.csv` | Word counts, text-to-HTML ratio, thin-content flags |
+| **Page Titles** | `page_titles_all.csv` | Titles with 30–60 character optimization flags |
+| **URLs** | `internal_all.csv` | Full internal URL index, status codes, response times |
+| **Images** | `images_all.csv` | Missing alt text, dimensions, payload sizes |
+| **Search Console Status** | `search_console_all.csv` | Response codes, crawl errors, redirects, indexability |
+| **Canonicals** | `canonicals_all.csv` | Self-canonical checks and mismatch issues |
+
+### Design system
+
+Reports use the **Color Circle Theory** palette: each column family gets a chromatic identity (URLs = sapphire, status = emerald, headings = teal, meta = violet, directives = indigo, metrics = bronze, issues = crimson, media = plum), with 2D triage badges — green/amber/red for status codes, title lengths, word counts, and issue priority — so a client can read the report at a glance. The competitor matrix highlights your domain in mint against rivals in crimson.
+
+## Configuration
+
+Copy [`config.example.json`](config.example.json) to `config.json` (git-ignored, never commit it):
 
 ```json
 {
   "screaming_frog_cli": "C:\\Program Files\\Screaming Frog SEO Spider\\ScreamingFrogSEOSpiderCli.exe",
-  "sheet_webhook_url": "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec"
+  "sheet_webhook_url": "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec",
+  "auth_token": "",
+  "spider_config_file": "",
+  "moz_access_id": "",
+  "moz_secret_key": "",
+  "default_example_url": "https://r1fat.pages.dev"
 }
 ```
-*(Note: If you don't configure `sheet_webhook_url`, FrogPipe will ask you interactively in the terminal or allow you to generate offline Excel files only).*
 
----
+| Key | Purpose |
+|---|---|
+| `screaming_frog_cli` | Path to `ScreamingFrogSEOSpiderCli.exe` (auto-detected if blank) |
+| `sheet_webhook_url` | Your Apps Script `/exec` URL for live Sheets sync |
+| `auth_token` | Optional shared secret checked by the Sheets engine |
+| `spider_config_file` | Default `.seospiderconfig` profile |
+| `moz_access_id` / `moz_secret_key` | [Moz API](https://moz.com/products/api) credentials for competitor DA/PA metrics |
 
-### 7. Step 6: Execute Your First Audit
+Spider profiles dropped into [`configs/`](configs/README.md) (`ecommerce.seospiderconfig`, `default.seospiderconfig`) are auto-detected.
 
-#### A. Interactive Mode
-Simply run the main command:
-```bash
-python frogpipe.py
-```
-You will be greeted with the terminal banner:
-```text
-╔════════════════════════════════════ ⚡ SEO SPIDER AUTOMATION TOOL ⚡ ════════════════════════════════════╗
-║    ______ _____   ____   _____ _____ _____ _____  ______                                            ║
-║   |  ____|  __ \ / __ \ / ____|  __ \_   _|  __ \|  ____|                                           ║
-║   | |__  | |__) | |  | | |  __| |__) || | | |__) | |__                                              ║
-║   |  __| |  _  /| |  | | | |_ |  ___/ | | |  ___/|  __|                                             ║
-║   | |    | | \ \| |__| | |__| | |    _| |_| |    | |____                                            ║
-║   |_|    |_|  \_|\____/ \_____|_|   |_____|_|    |______|                                           ║
-║                                                                                                     ║
-║  ● ENGINE: Headless Spider   ● DATASETS: 11 Tabs + Matrix   ● FIDELITY: 100% Unpruned   ● LIVE SYNC ║
-╚════════════════════════════════════════════════════════════════════════════════ v2.5.0 Production Engine ═╝
-```
-Enter your target website URL (e.g. `https://r1fat.pages.dev` or `http://drstangale.com`) and hit **Enter**.
-
-#### B. Direct Command Line Mode
-Run fully headless crawls by passing flags directly:
-```bash
-# Basic Audit with live Google Sheets Sync
-python frogpipe.py --url https://r1fat.pages.dev
-
-# Competitive Benchmark Audit (Compares client with rivals + Moz DA/PA metrics)
-python frogpipe.py --url https://r1fat.pages.dev -c rival1.com,rival2.com
-
-# Batch / Lead Gen Mode (Audits an entire list of prospect websites sequentially)
-python frogpipe.py --file leads.txt
-
-# Offline Mode (Generates CSVs + Excel workbook, skips Google Sheets)
-python frogpipe.py --url https://r1fat.pages.dev --no-sheet
-
-# Custom Output Directory
-python frogpipe.py --url https://r1fat.pages.dev --output ./client_reports/r1fat
-
-# Verbose Mode (Displays raw Screaming Frog CLI logs)
-python frogpipe.py --url https://r1fat.pages.dev --verbose
-```
-
----
-
-## 🏗️ Architectural Pipeline & Mechanics
-
-FrogPipe executes an autonomous 4-phase sequential workflow:
-
-```
-[TARGET DOMAIN]
-       │
-       ▼
- ⚡ PHASE 1: Headless Spider Engine
-    - Direct Screaming Frog CLI execution with background trace monitoring
-    - Real-time progress bar (Crawled URLs, Queue, Speed, Memory, Disk)
-    - Pre-flight disk space health guard & automated instance cleanup
-       │
-       ▼
- ⚡ PHASE 2: Dataset Normalizer & Vault
-    - Normalizes raw crawl exports into the 11 standard SEO audit artifacts
-    - 100% Data Fidelity: Zero columns pruned, zero rows dropped
-    - Packages all files inside audited_sites/SEO_<clean_domain>/
-    - Generates audit_manifest.json with integrity hashes & metrics
-       │
-       ▼
- ⚡ PHASE 3: Offline Master Excel Workbook (.xlsx)
-    - Compiles all 11 tabs + Competitors Analysis Matrix into an offline workbook
-    - Color Circle Theory palette with chromatic headers & harmonic lane tinting
-    - Cell triage formatting (Status codes, Priorities, Length alerts)
-       │
-       ▼
- ⚡ PHASE 4: Google Sheets Live Streaming Sync
-    - Connects to Google Apps Script Webhook (/exec)
-    - Initializes spreadsheet and streams tabs sequentially with live yield logs
-    - Applies obsidian master bars, sticky headers, and 2D matrix styling
-       │
-       ▼
- [DELIVERABLES COMPLETE]
-  📁 Local Audit Vault: audited_sites/SEO_<domain>/
-  📊 Master Excel Workbook: SEO_Audit_Report_<domain>.xlsx
-  🚀 Live Executive Google Sheet: https://docs.google.com/spreadsheets/d/...
-```
-
----
-
-## 📊 The 11 Core SEO Datasets + Competitors Matrix
-
-Every audit produces **11 individual CSV artifacts**, an **Offline Excel Workbook**, and a **Google Spreadsheet** containing all tabs:
-
-| # | Artifact CSV File | Sheet Tab Name | Raw Spider Source | Description & Scope |
-|:---:|:---|:---|:---|:---|
-| **00** | *Synthesized Dynamic* | **Executive Summary** | *Diagnostic Engine* | **Master Executive Cover Tab**: Overall SEO Health Score (0–100, Grade A+/A/B/C), clean page ratios, broken link counts, metadata health, and status triage. |
-| **01** | *Synthesized Matrix* | **Competitors Analysis** | *Moz API + Recon* | **Executive Benchmark Matrix**: Domain Authority (DA), Page Authority (PA), and Spam Score comparison between Client and up to 5 rivals. |
-| **02** | `1_Issues.csv` | **Issues** | `issues_overview_report.csv` | Complete executive breakdown of all SEO errors, warnings, and opportunities with severity triage. |
-| **03** | `2_H1.csv` | **H1** | `h1_all.csv` | All primary H1 heading tags, multiple H1 flags, character lengths, and missing alerts. |
-| **04** | `3_H2.csv` | **H2** | `h2_all.csv` | Secondary H2 heading structure, subheading frequency, and content hierarchy. |
-| **05** | `4_Meta_Description.csv` | **Meta Description** | `meta_description_all.csv` | Page meta descriptions, character lengths, pixel widths, and SERP snippet previews. |
-| **06** | `5_Meta_Tags.csv` | **Meta Tags** | `directives_all.csv` | Meta robots directives, noindex/nofollow flags, canonical tags, and keywords. |
-| **07** | `6_Content.csv` | **Content** | `content_all.csv` | Word counts, text-to-HTML ratios, content depth, readability, and thin content warnings. |
-| **08** | `7_Page_Titles.csv` | **ALL page Titles** | `page_titles_all.csv` | Complete page title tags, character length optimization (30-60 chars), and pixel widths. |
-| **09** | `8_URLs.csv` | **URLs** | `internal_all.csv` | Full index of all crawlable internal URLs, status codes, response times, and hash values. |
-| **10** | `9_Images.csv` | **Images** | `images_all.csv` | Comprehensive image audit, missing alt text tags, image dimensions, and payload sizes. |
-| **11** | `10_Search_Console_Status.csv`| **Search Console Status** | `search_console_all.csv` / `response_codes_all.csv` | HTTP response codes verification, crawl errors, redirects, and indexability signals. |
-| **12** | `11_Canonicals.csv` | **Canonicals** | `canonicals_all.csv` | Canonical link tags, self-canonicalization verification, and canonical mismatch issues. |
-
----
-
-## 🎨 Color Circle Theory Design System
-
-Both the **Google Sheets Engine** (`templates/code.gs`) and the **Excel Master Builder** (`modules/google_sync.py`) implement the **Color Circle Theory (Harmonic Sextant Palette)**. Rather than plain tables or unstyled monochrome text, every column is assigned to a specific chromatic family based on its semantic identity.
-
-### The 8 Chromatic Color Families
-
-1. **Addressing & URLs (Navy Sapphire)**
-   - Header: Deep Sapphire Navy (`#1E3A8A`) | Lane Tint: Cool Slate Ice (`#F0F4F8`)
-   - Applied to: `Address`, `URL`, `Link`, `Destination`, `Canonical`, `Source`.
-2. **Health & Protocols (Forest Emerald)**
-   - Header: Deep Forest Emerald (`#064E3B`) | Lane Tint: Soft Mint (`#F0FDF4`)
-   - Applied to: `Status Code`, `Response Code`, `Protocol`, `Redirect URI`.
-3. **Editorial & Headings (Ocean Teal)**
-   - Header: Deep Ocean Teal (`#0F766E`) | Lane Tint: Soft Oceanic (`#F0FDFA`)
-   - Applied to: `Title`, `H1`, `H2`, `Heading`, `Snippet`.
-4. **Meta Descriptions & SERP (Royal Violet)**
-   - Header: Deep Royal Violet (`#581C87`) | Lane Tint: Soft Violet (`#FAF5FF`)
-   - Applied to: `Meta Description`, `Description Length`, `Snippet Preview`.
-5. **Directives & Indexing (Twilight Indigo)**
-   - Header: Deep Twilight Indigo (`#312E81`) | Lane Tint: Soft Indigo (`#EEF2FF`)
-   - Applied to: `Indexability`, `Meta Robots`, `Directives`, `Canonical Tag`.
-6. **Quantitative Metrics & Depth (Warm Bronze Amber)**
-   - Header: Deep Warm Bronze (`#78350F`) | Lane Tint: Soft Parchment (`#FFFBEB`)
-   - Applied to: `Length`, `Word Count`, `Width`, `Ratio`, `Size`, `Occurrences`.
-7. **Diagnostic Issues & Severity (Ruby Crimson)**
-   - Header: Deep Ruby Crimson (`#881337`) | Lane Tint: Soft Rose (`#FFF1F2`)
-   - Applied to: `Issue Name`, `Priority`, `Severity`, `Error`, `How to Fix`.
-8. **Media & Assets (Raspberry Plum)**
-   - Header: Deep Raspberry Plum (`#701A75`) | Lane Tint: Soft Blush Plum (`#FDF2F8`)
-   - Applied to: `Image`, `Alt Text`, `Picture`, `Media Dimensions`.
-
----
-
-### Dynamic 2D Badge & Triage Flags
-
-Cells are conditionally styled based on industry-standard SEO benchmarks:
-- **HTTP Status Codes**:
-  - `200 / 201`: Mint Green badge (`#D1FAE5` text: `#065F46`).
-  - `3xx (Redirects)`: Sky Blue badge (`#DBEAFE` text: `#1E40AF`).
-  - `4xx / 5xx (Errors)`: Coral Red badge (`#FEE2E2` text: `#991B1B`).
-- **Issues Priority**:
-  - `High / Critical`: Bold Crimson alert badge.
-  - `Medium / Warning`: Amber alert badge.
-  - `Low / Opportunity`: Sky Blue badge.
-- **Title Length Optimization**:
-  - `30 - 60 chars`: Optimal green badge.
-  - `> 60 chars`: Amber badge (Warning: Truncated on Google SERP).
-  - `< 30 chars`: Amber badge (Warning: Sub-optimal title depth).
-- **Content Word Count**:
-  - `< 300 words`: Red badge (Thin content risk).
-  - `> 800 words`: Green badge (Comprehensive in-depth content).
-- **Missing Elements**:
-  - Missing H1, H2, or Image Alt Text: Bold alert rose (`#FFF1F2` text: `#BE123C`).
-
----
-
-### Competitor Intelligence Benchmark Matrix
-
-The **Competitors Analysis** tab is formatted as an executive dashboard:
-- **Row 1**: Dark Warm Obsidian Master Banner (`#1C1917` with Gold `#F59E0B` text).
-- **Row 2**: Chromatic Jewel-Tone Column Headers covering:
-  - `Website`, `DA` (Domain Authority), `PA` (Page Authority), `SS` (Spam Score), `Ranking Keywords (Moz)`, `DR` (Domain Rating), `Backlinks`, `Linking Websites`, `Website Traffic`, `Traffic Values`.
-- **Row 3 (Client Domain)**: Highlighted in radiant **Mint Green VIP Glow** (`#D1FAE5`) with a 2px solid emerald border.
-- **Rows 4 to 8 (Rivals)**: Highlighted in soft **Crimson Benchmark Red** (`#FEE2E2`).
-
----
-
-## 💻 Command Line Interface (CLI) Reference
+## Project structure
 
 ```text
-usage: frogpipe.py [-h] [-u URL] [-o OUTPUT] [-w WEBHOOK] [--no-sheet] [-v] [--keep-temp] [-l LIMIT]
-
-FrogPipe — Autonomous Screaming Frog SEO Audit Engine
-
-options:
-  -h, --help            Show this help message and exit.
-  -u, --url URL         Target website URL or domain (e.g. r1fat.pages.dev or drstangale.com).
-  -o, --output OUTPUT   Custom output directory path (defaults to audited_sites/SEO_<domain>).
-  -w, --webhook WEBHOOK Google Apps Script Webhook URL for live Google Sheets publishing.
-  --no-sheet            Skip Google Sheets sync (only package CSVs and offline Excel workbook).
-  -v, --verbose         Display raw verbose console output from Screaming Frog CLI.
-  --keep-temp           Retain raw temporary crawl dumps instead of deleting them.
-  -l, --limit LIMIT     Optional limit parameter (note: CLI limits are governed by spider profile).
-```
-
----
-
-## 📁 Vault Directory Architecture
-
-All audit outputs are isolated inside the project root under `audited_sites/`:
-
-```
-FrogPipe/
-├── audited_sites/
-│   └── SEO_pranfoods_net/
-│       ├── 1_Issues.csv
-│       ├── 2_H1.csv
-│       ├── 3_H2.csv
-│       ├── 4_Meta_Description.csv
-│       ├── 5_Meta_Tags.csv
-│       ├── 6_Content.csv
-│       ├── 7_Page_Titles.csv
-│       ├── 8_URLs.csv
-│       ├── 9_Images.csv
-│       ├── 10_Search_Console_Status.csv
-│       ├── 11_Canonicals.csv
-│       ├── SEO_Audit_Report_pranfoods_net.xlsx   <-- Multi-Tab Styled Excel
-│       └── audit_manifest.json                  <-- Audit Metadata & Metrics
+frogpipe-source/
+├── frogpipe.py              # CLI entry point — single, batch & sync modes
 ├── modules/
-│   ├── config.py                                <-- Path & setting resolution
-│   ├── crawler.py                               <-- Headless CLI driver & trace watcher
-│   ├── google_sync.py                           <-- Excel builder & Webhook streamer
-│   ├── organizer.py                             <-- Dataset normalizer & packager
-│   └── ui.py                                    <-- Cyberpunk Rich terminal visualizer
+│   ├── config.py            # Config persistence, path & URL resolution
+│   ├── crawler.py           # Headless CLI driver, telemetry, disk guard
+│   ├── organizer.py         # Dataset normalizer & vault packaging
+│   ├── google_sync.py       # Excel builder & Sheets webhook streamer
+│   └── ui.py                # Rich terminal dashboard
 ├── templates/
-│   └── code.gs                                  <-- Google Apps Script Live Engine v4.5
-├── frogpipe.py                                  <-- Main CLI entry point
-├── config.json                                  <-- Saved CLI paths & Webhook URLs
-└── requirements.txt                             <-- Python dependencies
+│   └── code.gs              # Google Apps Script Sheets engine
+├── configs/                 # .seospiderconfig profiles (see configs/README.md)
+├── assets/                  # Banner & brand assets
+├── config.example.json      # Copy to config.json and fill in
+├── leads.example.txt        # Batch-mode target list template
+└── requirements.txt
 ```
 
----
+## Troubleshooting
 
-## 🛡️ Pre-Flight Diagnostics & Disk Space Guard
+- **Crawl aborts immediately** — check free disk space. Screaming Frog stops below 5 GB free; FrogPipe warns under 6 GB and sweeps orphaned crawl caches, but a full drive still needs manual cleanup.
+- **CLI not found** — set `screaming_frog_cli` in `config.json` to the full path of `ScreamingFrogSEOSpiderCli.exe`.
+- **Sheets sync fails** — confirm the Apps Script deployment is **Execute as: Me**, **Access: Anyone**, and that `sheet_webhook_url` ends in `/exec`. Re-deploying creates a new URL; update `config.json` to match.
+- **Crawl capped at 500 URLs** — that's the Screaming Frog free tier; a licence removes the cap.
+- **Something else broke** — FrogPipe extracts the exact fatal error from Screaming Frog's trace log into the console. Run with `--verbose` for raw CLI output, and open an issue with that message.
 
-Screaming Frog SEO Spider stores its database instances on the system drive (`~/.ScreamingFrogSEOSpider/ProjectInstanceData/`). If available disk space falls below **5.0 GB**, Screaming Frog aborts immediately.
+## Changelog
 
-To prevent crawl failures:
-1. **Automated Disk Check**: Before initiating any crawl, FrogPipe inspects the system drive.
-2. **Orphaned Cache Sweep**: If free disk space is under **6.0 GB**, FrogPipe automatically detects and purges abandoned Derby database folders from interrupted crawls.
-3. **Trace Log Error Extraction**: If Screaming Frog ever exits unexpectedly, FrogPipe reads the tail of `trace.txt` and displays the exact root cause in plain English directly in the console.
+See [CHANGELOG.md](CHANGELOG.md).
 
----
+## License
 
-## 🔒 License & Intellectual Property
+**Proprietary — all rights reserved.** This is source-available for authorized demonstration and review only; it is not open source. No copying, redistribution, modification, or commercial use without explicit written permission from the author. See [LICENSE](LICENSE).
 
-**COPYRIGHT (C) 2026 AL HOSSAIN RIFAT. ALL RIGHTS RESERVED.**
+## Author
 
-This software is strictly proprietary and confidential. No part of this codebase may be copied, modified, redistributed, forked, sublicensed, or used for commercial purposes without explicit, written permission executed directly by the author.
+Built by **Al Hossain Rifat** — [r1fat.pages.dev](https://r1fat.pages.dev) · [@expgg](https://github.com/expgg)
 
-For enterprise licensing, architectural inquiries, or custom tool development:
-- 🌐 **Portfolio & Contact**: [r1fat.pages.dev](https://r1fat.pages.dev)
-- 💼 **Author**: Al Hossain Rifat
-- ⚡ **Version**: `FrogPipe Production Engine v2.5.0`
+For licensing, custom SEO tooling, or audit work, reach out through the portfolio above.
+
+<div align="center">
+
+*FrogPipe Production Engine v2.5.0 — crawl hard, report clean.*
+
+</div>
